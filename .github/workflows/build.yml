@@ -31,6 +31,7 @@ jobs:
       - name: Build APK with buildozer
         run: buildozer -v android debug
 
-      - name: Upload artifact@v4with:
+      - name: Upload artifact@v4
+      with:
           name: jarvis-apk
           path: bin/*.apk
