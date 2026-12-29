@@ -24,7 +24,8 @@ jobs:
       - name: Install buildozer and cython
         run: pip install buildozer cython==0.29.37
 
-      - name: Build APK with buildozer
+      - name: Accept SDK licenses—
+
         run: buildozer -v android debug || true; SDKM=$(find ~/.buildozer -name sdkmanager | head -1); yes | $SDKM --sdk_root=$HOME/.buildozer/android/platform/android-sdk "build-tools;34.0.0" || true; buildozer -v android debug
 
       - uses: actions/upload-artifact@v4
