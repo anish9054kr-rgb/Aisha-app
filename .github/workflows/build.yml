@@ -2,7 +2,8 @@ name: Build APK
 
 on:
   push:
-    branches: [ main ]
+    branches:
+      - main
   workflow_dispatch:
 
 jobs:
@@ -19,16 +20,17 @@ jobs:
         run: |
           sudo apt-get update && sudo apt-get install -y \
             git zip unzip openjdk-17-jdk autoconf libtool pkg-config \
-            zlib1g-dev libncurses5-dev libffi-dev libssl-dev
+          libzip-dev libncurses5-dev libffi-dev libssl-dev
 
       - name: Install buildozer and cython
         run: pip install buildozer cython==0.29.37
 
-      - name: Accept SDK licenses—
+      - name: Accept SDK licenses
+        run: yes | sdkmanager --licenses
 
-        run: buildozer -v android debug || true; SDKM=$(find ~/.buildozer -name sdkmanager | head -1); yes | $SDKM --sdk_root=$HOME/.buildozer/android/platform/android-sdk "build-tools;34.0.0" || true; buildozer -v android debug
+      - name: Build APK with buildozer
+        run: buildozer -v android debug
 
-      - uses: actions/upload-artifact@v4
-        with:
+      - name: Upload artifact@v4with:
           name: jarvis-apk
           path: bin/*.apk
