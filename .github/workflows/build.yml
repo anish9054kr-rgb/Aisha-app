@@ -20,7 +20,7 @@ jobs:
         run: |
           sudo apt-get update && sudo apt-get install -y \
             git zip unzip openjdk-17-jdk autoconf libtool pkg-config \
-          libzip-dev libncurses5-dev libffi-dev libssl-dev
+          libzip-dev libncurses5-dev libffi-dev libssl-dev libltdl-dev libtool-bin
 
       - name: Install buildozer and cython
         run: pip install buildozer cython==0.29.37
