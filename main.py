@@ -7,7 +7,7 @@ from kivy.uix.button import Button
 from kivy.uix.label import Label
 from kivy.uix.scrollview import ScrollView
 
-MODEL = "gemini-2.0-flash"
+MODEL = "gemini-3.8-flash"
 SYSTEM = "You are Jarvis. Reply in the same language the user uses, Hindi or English or Hinglish. Keep replies short."
 
 def ask_gemini(key, text):
